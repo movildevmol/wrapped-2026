@@ -1,0 +1,462 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Nuestro Wrapped 2026</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* LAYOUT: historias de celular con snap horizontal; una cifra gigante por tarjeta sobre campos de tierra colorada, selva y sol. */
+:root{
+  --bg:#ece3d6;--ink:#141a17;--muted:#5d5a52;
+  --red:#d8431f;--red-deep:#a8321a;--jungle:#0f4d36;--jungle-deep:#0a3a28;--sun:#ffcf3a;--night:#141a17;--cream:#f6eee2;
+  --display:"Archivo","Arial Narrow",system-ui,sans-serif;--text:"Inter",system-ui,sans-serif;
+  --tint:var(--red);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1210;--ink:#f3ede4;--muted:#a59f94;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1210;--ink:#f3ede4;--muted:#a59f94;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:color-mix(in srgb,var(--tint) 16%,var(--bg));color:var(--ink);font:16px/1.5 var(--text);overflow-x:clip;min-height:100vh;display:grid;place-items:center;transition:background-color .7s ease}
+.shell{width:min(460px,100%);padding-block:14px 18px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:12px}
+
+/* progreso */
+.bars{display:flex;gap:3px}
+.bars i{flex:1;height:4px;border-radius:2px;background:color-mix(in srgb,var(--ink) 16%,transparent);overflow:hidden}
+.bars i b{display:block;height:100%;width:0;background:var(--ink);transition:width .35s ease}
+.bars i.on b{width:100%}
+.bars i.cur b{background:var(--red)}
+
+/* mazo */
+.deck{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:26px;scrollbar-width:none;box-shadow:0 30px 60px -28px rgba(20,26,23,.55),0 0 0 1px color-mix(in srgb,var(--ink) 8%,transparent);outline:none}
+.deck::-webkit-scrollbar{display:none}
+.deck:focus-visible{box-shadow:0 0 0 3px var(--red)}
+.card{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:9/16;max-width:100%;max-height:calc(100vh - 120px);min-height:580px;position:relative;overflow:hidden;padding:30px 26px 34px;display:flex;flex-direction:column;justify-content:space-between;color:var(--cream);isolation:isolate}
+.r{background:var(--red)}.j{background:var(--jungle)}.s{background:var(--sun);color:var(--night)}.n{background:var(--night)}.c{background:var(--cream);color:var(--night)}
+
+/* textura de papel en todas las tarjetas */
+.card::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.22;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E")}
+/* motivos para las tarjetas sin ilustración propia */
+.card:not(:has(> .art))::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none}
+.r:not(:has(> .art))::before{background:repeating-radial-gradient(circle at 115% 105%,transparent 0 26px,rgba(110,26,11,.16) 26px 30px)}
+.j:not(:has(> .art))::before{opacity:.9;background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg fill='%230a3a28'%3E%3Cellipse cx='150' cy='40' rx='70' ry='22' transform='rotate(-35 150 40)'/%3E%3Cellipse cx='175' cy='95' rx='60' ry='18' transform='rotate(15 175 95)'/%3E%3Cellipse cx='120' cy='5' rx='55' ry='16' transform='rotate(-75 120 5)'/%3E%3C/g%3E%3Cg stroke='%23136b4a' stroke-width='1.5' fill='none'%3E%3Cpath d='M95 80 L205 0'/%3E%3Cpath d='M118 95 L230 95'/%3E%3C/g%3E%3C/svg%3E") top right/78% auto no-repeat}
+.s:not(:has(> .art))::before{background:repeating-conic-gradient(from 0deg at 100% 0%,rgba(255,255,255,.28) 0deg 4deg,transparent 4deg 9deg);-webkit-mask:radial-gradient(circle at 100% 0,#000 0,transparent 75%);mask:radial-gradient(circle at 100% 0,#000 0,transparent 75%)}
+.n:not(:has(> .art))::before{background:radial-gradient(circle,rgba(255,207,58,.55) 1px,transparent 1.6px) 0 0/46px 46px;-webkit-mask:linear-gradient(#000,transparent 55%);mask:linear-gradient(#000,transparent 55%)}
+.c:not(:has(> .art))::before{background:linear-gradient(90deg,rgba(20,26,23,.05) 1px,transparent 1px) 0 0/22px 22px}
+
+.art{position:absolute;inset:0;z-index:0;pointer-events:none;width:100%;height:100%}
+.top,.bottom{position:relative;z-index:1;display:grid;gap:12px}
+
+/* tipografía */
+.card h2{font:900 clamp(30px,8.6vw,42px)/1 var(--display);font-stretch:88%;margin:0;text-wrap:balance;letter-spacing:-.015em}
+.card p{margin:0;font-size:16px;line-height:1.45;max-width:32ch;text-wrap:pretty}
+.kick{font:600 17px/1.3 var(--text);opacity:.9;text-wrap:balance;max-width:24ch}
+.big{display:block;font:900 clamp(64px,21vw,108px)/.86 var(--display);font-stretch:68%;letter-spacing:-.025em;white-space:nowrap;font-variant-numeric:tabular-nums;overflow:visible}
+.unit{font:800 24px/1.05 var(--display);font-stretch:95%;text-transform:lowercase}
+.yr{display:inline-flex;align-items:center;gap:8px;font:800 13px/1 var(--display);letter-spacing:.14em;text-transform:uppercase}
+.yr::before{content:"";width:22px;height:3px;background:currentColor;border-radius:2px}
+.cover-title{font:900 clamp(58px,18vw,86px)/.84!important;font-family:var(--display)!important;font-stretch:72%!important;letter-spacing:-.03em!important}
+.cover-title span{display:block;color:var(--sun)}
+.logo{display:inline-block;justify-self:start;background:#fff;border-radius:14px;padding:10px 14px;box-shadow:0 10px 24px -12px rgba(0,0,0,.55)}.logo img{display:block;height:48px;width:auto}
+.src{font-size:12px!important;line-height:1.45!important;opacity:.6;max-width:none!important}
+.card a{color:inherit;text-decoration-thickness:2px;text-underline-offset:3px}
+.n a,.j a{color:var(--sun)}
+.pill{display:inline-flex;align-items:center;gap:6px;justify-self:start;font:700 14px/1 var(--text);padding:10px 14px;border-radius:999px;background:var(--sun);color:var(--night)!important;text-decoration:none!important}
+
+/* listas */
+.rank{margin:0;padding:0;list-style:none;display:grid;gap:8px;counter-reset:r}
+.rank li{display:grid;grid-template-columns:28px 1fr;gap:8px;align-items:start}
+.rank .no{font:900 22px/1 var(--display);font-stretch:70%;color:var(--jungle);font-variant-numeric:tabular-nums}
+.rank li:first-child .no{color:var(--red)}
+.rank a{color:inherit;text-decoration:none;display:grid;gap:4px;border-radius:6px}
+.rank a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.rank a:hover .t{text-decoration:underline;text-underline-offset:2px}
+.rank .t{font:600 13.5px/1.25 var(--text)}
+.rank .v{display:flex;align-items:center;gap:7px}
+.rank .v i{height:7px;border-radius:4px;background:var(--jungle);opacity:.85}
+.rank li:first-child .v i{background:var(--red);opacity:1}
+.rank .v b{font:800 12.5px/1 var(--display);white-space:nowrap;font-variant-numeric:tabular-nums}
+.rank.ig{gap:13px}.rank.ig .t{font-size:14.5px}
+.fmt{display:grid;gap:14px}
+.fmt div{display:grid;gap:6px}
+.fmt span{display:flex;justify-content:space-between;font:800 18px/1 var(--display);font-variant-numeric:tabular-nums}
+.fmt i{display:block;height:16px;border-radius:8px;background:var(--night)}
+.fmt div:first-child i{background:var(--red)}
+
+/* entrada de cada tarjeta */
+@keyframes rise{from{transform:translateY(16px);opacity:.25}to{transform:none;opacity:1}}
+.card.on .top>*,.card.on .bottom>*{animation:rise .65s cubic-bezier(.2,.7,.2,1) both}
+.card.on .bottom>*:nth-child(2){animation-delay:.07s}.card.on .bottom>*:nth-child(3){animation-delay:.14s}.card.on .bottom>*:nth-child(4){animation-delay:.21s}.card.on .bottom>*:nth-child(5){animation-delay:.28s}
+
+/* navegación */
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.nav button{min-width:48px;min-height:48px;border-radius:24px;border:0;background:var(--ink);color:var(--bg);font:600 15px var(--text);padding:0 20px;cursor:pointer;transition:transform .15s ease,opacity .2s}
+.nav button:hover:not(:disabled){transform:translateY(-1px)}
+.nav button:active:not(:disabled){transform:scale(.97)}
+.nav button:disabled{opacity:.25;cursor:default}
+.nav button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+#prev{padding:0;width:48px;background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--ink) 30%,transparent)}
+.nav span{font:800 15px/1 var(--display);font-variant-numeric:tabular-nums;color:var(--muted)}
+.nav span b{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+<main class="shell">
+  <div class="bars" id="bars"></div>
+  <div class="deck" id="deck" tabindex="0" aria-label="Historias del año de Misiones Online">
+
+    <section class="card r">
+      <svg class="art" viewBox="0 0 360 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <g fill="#ffcf3a" opacity=".25"><circle cx="275" cy="150" r="120"/></g>
+        <circle cx="275" cy="150" r="78" fill="#ffcf3a"/>
+        <path d="M0 470 Q90 400 180 450 T360 420 V640 H0Z" fill="#0f4d36"/>
+        <path d="M0 540 Q120 480 230 530 T360 515 V640 H0Z" fill="#0a3a28"/>
+        <path d="M0 600 Q140 570 360 600 V640 H0Z" fill="#a8321a"/>
+      </svg>
+      <div class="top"><span class="logo"><img src="logo.webp" alt="Misiones Online"></span></div>
+      <div class="bottom" style="margin-bottom:36%">
+        <span class="yr">2026</span>
+        <h2 class="cover-title">Nuestro <span>Wrapped</span></h2>
+        <p style="font:800 20px/1.2 var(--display)">El año de la redacción, en números.</p>
+        <p>Lo que leyeron, cuánto lo leyeron y qué notas la rompieron. Tocá la flecha o deslizá.</p>
+      </div>
+    </section>
+
+    <section class="card n">
+      <div class="top"><span class="kick">Este año, las páginas del sitio se abrieron</span></div>
+      <div class="bottom">
+        <div class="big" data-n="25973317">25.973.317</div>
+        <div class="unit">veces</div>
+        <p>Casi 26 millones de vistas entre el 1 de enero y el 3 de diciembre.</p>
+      </div>
+    </section>
+
+    <section class="card j">
+      <div class="top"><span class="kick">Las abrieron</span></div>
+      <div class="bottom">
+        <div class="big" data-n="7124173">7.124.173</div>
+        <div class="unit">lectores</div>
+        <p>Usuarios activos que pasaron por el sitio en el año.</p>
+      </div>
+    </section>
+
+    <section class="card s">
+      <div class="top"><span class="kick">Y se quedaron, en promedio,</span></div>
+      <div class="bottom">
+        <div class="big">2:54</div>
+        <div class="unit">minutos</div>
+        <p>de lectura e interacción por usuario.</p>
+      </div>
+    </section>
+
+    <section class="card r">
+      <div class="top"><span class="kick">Las notas publicadas en 2026 sumaron</span></div>
+      <div class="bottom">
+        <div class="big" data-n="17759870">17.759.870</div>
+        <div class="unit">vistas</div>
+        <p>El 68% de todo el tráfico del año. En total, 38.575 páginas de notas de 2026 tuvieron lectores.</p>
+      </div>
+    </section>
+
+    <section class="card n">
+      <svg class="art" viewBox="0 0 360 640" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+        <defs><radialGradient id="moon" cx=".38" cy=".35" r=".7"><stop offset="0" stop-color="#ff8a5c"/><stop offset=".6" stop-color="#d8431f"/><stop offset="1" stop-color="#6e1a0b"/></radialGradient></defs>
+        <g fill="#ffcf3a" opacity=".7"><circle cx="40" cy="60" r="1.6"/><circle cx="320" cy="50" r="1.4"/><circle cx="60" cy="300" r="1.2"/><circle cx="330" cy="320" r="1.8"/><circle cx="20" cy="190" r="1.1"/></g>
+        <circle cx="180" cy="190" r="140" fill="#d8431f" opacity=".1"/>
+        <circle cx="180" cy="190" r="115" fill="#d8431f" opacity=".16"/>
+        <circle cx="180" cy="190" r="92" fill="url(#moon)"/>
+        <g fill="#6e1a0b" opacity=".45"><circle cx="150" cy="170" r="14"/><circle cx="205" cy="215" r="10"/><circle cx="195" cy="150" r="7"/></g>
+      </svg>
+      <div class="top"></div>
+      <div class="bottom">
+        <span class="kick">La nota del año</span>
+        <h2>La luna de sangre que tiñó de rojo el cielo argentino</h2>
+        <div class="big" style="font-size:clamp(52px,16vw,80px)" data-n="185912">185.912</div>
+        <p>vistas y 161.329 lectores. Publicada el 16 de enero, ningún otro tema la alcanzó en todo el año.</p>
+      </div>
+    </section>
+
+    <section class="card c">
+      <div class="top">
+        <span class="kick">El top 10 de notas</span>
+        <ol id="top" class="rank"></ol>
+      </div>
+      <p class="src">Títulos tomados de la dirección de cada nota. Tocá una para abrirla.</p>
+    </section>
+
+    <section class="card j">
+      <div class="top"><span class="kick">El tema que se repitió</span></div>
+      <div class="bottom">
+        <h2>Trabajar en Brasil</h2>
+        <div class="big" data-n="102871">102.871</div>
+        <p>vistas sumando las dos notas del 23 de febrero. Juntas, serían la segunda más leída del año.</p>
+      </div>
+    </section>
+
+    <section class="card s">
+      <div class="top"><span class="kick">La sección más visitada</span></div>
+      <div class="bottom">
+        <h2>Policiales</h2>
+        <div class="big" data-n="280407">280.407</div>
+        <p>vistas solo en la portada de la sección, con casi 8 vistas por lector: quien entra, vuelve.</p>
+      </div>
+    </section>
+
+    <section class="card r">
+      <div class="top"><span class="kick">Y la portada, siempre</span></div>
+      <div class="bottom">
+        <div class="big" data-n="5262737">5.262.737</div>
+        <div class="unit">vistas a la home</div>
+        <p>Una de cada cinco páginas vistas del año. El lector de portada vuelve: 14 vistas y casi 17 minutos en promedio.</p>
+      </div>
+    </section>
+
+    <section class="card c">
+      <svg class="art" viewBox="0 0 360 640" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+        <circle cx="125" cy="175" r="95" fill="#0f4d36"/>
+        <circle cx="235" cy="195" r="80" fill="#d8431f" style="mix-blend-mode:multiply"/>
+        <circle cx="300" cy="90" r="26" fill="#ffcf3a"/>
+      </svg>
+      <div class="top"></div>
+      <div class="bottom">
+        <span class="kick">Y en redes, la comunidad ya es de</span>
+        <div class="big" data-n="1614059">1.614.059</div>
+        <div class="unit">seguidores</div>
+        <p>910.647 en Facebook y 703.412 en Instagram. Con los 165 mil de TikTok, son casi 1,78 millones.</p>
+      </div>
+    </section>
+
+    <section class="card j">
+      <div class="top"><span class="kick">Este año se sumaron</span></div>
+      <div class="bottom">
+        <div class="big" data-n="386100">386.100</div>
+        <div class="unit">seguidores nuevos</div>
+        <p>214.800 en Instagram y 171.300 en Facebook. Más de mil por día.</p>
+      </div>
+    </section>
+
+    <section class="card n">
+      <svg class="art" viewBox="0 0 360 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g fill="none" stroke="#ffcf3a" stroke-width="2"><circle cx="300" cy="110" r="40" opacity=".5"/><circle cx="300" cy="110" r="80" opacity=".38"/><circle cx="300" cy="110" r="120" opacity=".26"/><circle cx="300" cy="110" r="160" opacity=".16"/><circle cx="300" cy="110" r="200" opacity=".08"/></g>
+        <circle cx="300" cy="110" r="10" fill="#ffcf3a"/>
+      </svg>
+      <div class="top"><span class="kick">Lo que publicamos en redes se vio</span></div>
+      <div class="bottom">
+        <div class="big">2.497,5</div>
+        <div class="unit">millones de veces</div>
+        <p>1.276,6 millones de visualizaciones en Instagram y 1.220,9 millones en Facebook.</p>
+      </div>
+    </section>
+
+    <section class="card s">
+      <div class="top"><span class="kick">Y no fue solo mirar:</span></div>
+      <div class="bottom">
+        <div class="big">37,4</div>
+        <div class="unit">millones de interacciones</div>
+        <p>Me gusta, comentarios y compartidos: 28,5 millones en Instagram y 8,9 millones en Facebook.</p>
+      </div>
+    </section>
+
+    <section class="card r">
+      <div class="top"><span class="kick">De las redes al sitio</span></div>
+      <div class="bottom">
+        <div class="big">1,68</div>
+        <div class="unit">millones de clics</div>
+        <p>en los links que compartimos: 1,6 millones desde Facebook y 76.300 desde Instagram.</p>
+      </div>
+    </section>
+
+    <section class="card j">
+      <div class="top"><span class="kick">Quién nos sigue</span></div>
+      <div class="bottom">
+        <h2>Mujeres de 25 a 44, y Posadas a la cabeza</h2>
+        <p>Más de la mitad de la audiencia son mujeres (55,9% en Facebook, 54,3% en Instagram) y la franja más fuerte va de 25 a 44 años. Posadas aporta el 16,4% de los seguidores en Facebook y el 20,1% en Instagram.</p>
+      </div>
+    </section>
+
+    <section class="card r">
+      <div class="top"><span class="kick">Instagram, en detalle. Este año publicamos</span></div>
+      <div class="bottom">
+        <div class="big" data-n="12554">12.554</div>
+        <div class="unit">posteos</div>
+        <p>Unos 37 por día: 7.579 fotos, 4.122 reels y 853 carruseles. Y 44 de ellos pasaron el millón de visualizaciones.</p>
+      </div>
+    </section>
+
+    <section class="card c">
+      <div class="top">
+        <span class="kick">Los 5 posteos más vistos en Instagram</span>
+        <ol id="igtop" class="rank ig"></ol>
+      </div>
+      <p class="src">Visualizaciones. Tocá uno para abrirlo.</p>
+    </section>
+
+    <section class="card n">
+      <svg class="art" viewBox="0 0 360 640" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+        <circle cx="180" cy="170" r="130" fill="#d8431f" opacity=".1"/>
+        <circle cx="180" cy="170" r="105" fill="#d8431f" opacity=".16"/>
+        <path d="M180 230c-40-28-70-52-70-84 0-22 17-38 37-38 14 0 26 8 33 20 7-12 19-20 33-20 20 0 37 16 37 38 0 32-30 56-70 84z" fill="#d8431f"/>
+      </svg>
+      <div class="top"></div>
+      <div class="bottom">
+        <span class="kick">El que más emocionó</span>
+        <h2>Nina, la yegua que despidió a su dueño</h2>
+        <div class="big" style="font-size:clamp(52px,16vw,80px)" data-n="576936">576.936</div>
+        <p>me gusta. También fue el más compartido (136.325 veces) y el más guardado (37.527) del año.</p>
+        <a class="pill" href="https://www.instagram.com/reel/DXt1joDDnJG/" target="_blank" rel="noopener">Ver el reel ↗</a>
+      </div>
+    </section>
+
+    <section class="card j">
+      <svg class="art" viewBox="0 0 360 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <path d="M0 500 Q120 440 220 480 T360 460 V640 H0Z" fill="#a8321a"/>
+        <path d="M0 570 Q160 530 360 560 V640 H0Z" fill="#7d2412"/>
+        <g stroke="#6e1a0b" stroke-width="3" fill="none" opacity=".5"><path d="M30 600 Q140 560 330 590"/><path d="M20 620 Q150 585 345 612"/></g>
+      </svg>
+      <div class="top"><span class="kick">El más misionero</span></div>
+      <div class="bottom" style="margin-bottom:30%">
+        <h2>Tres camionetas y un camión de yerba en el barro</h2>
+        <p>El reel del inicio de la zafra sumó 4,4 millones de visualizaciones y 280.280 me gusta. Fue el que más seguidores nos trajo: 4.639.</p>
+        <a class="pill" href="https://www.instagram.com/reel/DW2be2sDmqw/" target="_blank" rel="noopener">Ver el reel ↗</a>
+      </div>
+    </section>
+
+    <section class="card s">
+      <div class="top"><span class="kick">Dato para la próxima reunión</span></div>
+      <div class="bottom">
+        <h2>Los carruseles rinden más</h2>
+        <div id="fmt" class="fmt"></div>
+        <p>Visualizaciones promedio por posteo en Instagram.</p>
+      </div>
+    </section>
+
+    <section class="card r">
+      <div class="top"><span class="kick">Y el que más hizo hablar</span></div>
+      <div class="bottom">
+        <div class="big" data-n="20780">20.780</div>
+        <div class="unit">comentarios</div>
+        <p>en el sorteo de entradas para Abel Pintos en Posadas. Los sorteos siguen siendo imbatibles.</p>
+      </div>
+    </section>
+
+    <section class="card n">
+      <svg class="art" viewBox="0 0 360 640" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+        <polyline fill="none" stroke="#ffcf3a" stroke-width="3" stroke-linejoin="round" points="0,250 40,248 80,250 120,246 150,244 180,240 200,236 215,226 228,150 238,232 255,200 270,232 290,220 305,236 320,140 332,228 345,222 360,232"/>
+        <polyline fill="none" stroke="#d8431f" stroke-width="1.5" stroke-dasharray="4 5" points="0,262 360,262"/>
+        <circle cx="320" cy="140" r="5" fill="#ffcf3a"/>
+      </svg>
+      <div class="top"></div>
+      <div class="bottom">
+        <span class="kick">Y en TikTok, los videos se reprodujeron</span>
+        <div class="big">14,1</div>
+        <div class="unit">millones de veces</div>
+        <p>Casi todo en la segunda mitad del año: desde agosto los picos pasaron el medio millón de reproducciones por día.</p>
+      </div>
+    </section>
+
+    <section class="card s">
+      <div class="top"><span class="kick">La comunidad de TikTok</span></div>
+      <div class="bottom">
+        <div class="big">165 mil</div>
+        <div class="unit">seguidores</div>
+        <p>Este año nos dejaron 451.600 me gusta, 52.300 compartidos y 11.700 comentarios, y el perfil se visitó 79.700 veces.</p>
+      </div>
+    </section>
+
+    <section class="card n">
+      <svg class="art" viewBox="0 0 360 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <circle cx="290" cy="470" r="60" fill="#ffcf3a" opacity=".9"/>
+        <path d="M0 520 Q90 470 180 505 T360 490 V640 H0Z" fill="#0f4d36"/>
+        <path d="M0 580 Q140 545 360 575 V640 H0Z" fill="#d8431f"/>
+      </svg>
+      <div class="top"><span class="logo"><img src="logo.webp" alt="Misiones Online"></span></div>
+      <div class="bottom" style="margin-bottom:34%">
+        <span class="yr">Nuestro Wrapped 2026</span>
+        <h2 style="font-size:clamp(40px,12vw,56px);font-stretch:75%">Gracias, redacción.</h2>
+        <p>Cada una de estas cifras empezó con alguien escribiendo una nota.</p>
+        <p class="src">Fuentes: Google Analytics (propiedad MOL GA4) y Meta Business Suite, del 1 de enero al 3 de diciembre de 2026. Seguidores totales al 3 de diciembre. Detalle de Instagram: exportación de publicaciones de la cuenta misionesonline (sin historias). TikTok: métricas clave de la cuenta, del 1 de enero al 2 de diciembre.</p>
+      </div>
+    </section>
+
+  </div>
+  <div class="nav">
+    <button id="prev" aria-label="Anterior">←</button>
+    <span id="count"><b>1</b> / 25</span>
+    <button id="next" aria-label="Siguiente">Siguiente →</button>
+  </div>
+</main>
+
+<script>
+{
+const top10=[
+["La luna de sangre cubrirá el cielo argentino",185912,"/2026/01/16/ochenta-y-dos-minutos-tenida-de-rojo-la-luna-de-sangre-cubrira-el-cielo-argentino-en-un-espectaculo-unico/"],
+["Represas en el río Chapecó y el Salto Saudades",92714,"/2026/01/01/l-represas-hidroelectricas-en-el-rio-chapeco-y-en-el-salto-saudades/"],
+["Matrícula y alumnos con mala conducta",80282,"/2026/02/21/matricula-alumno-mala-conducta/"],
+["Alfreda, la joven misionera que se hizo viral",67322,"/2026/08/12/alfreda-joven-misionera-que-se-hizo-viral-en-redes-con-su-marido-casi-50-anos-mayor/"],
+["Matías Morla",63278,"/2026/08/10/matias-morla/"],
+["Vida laboral en Brasil",58191,"/2026/02/23/vida-laboral-en-brasil/"],
+["Alerta ambiental en una base argentina en la Antártida",48977,"/2026/01/25/alerta-ambiental-en-la-antartida-investigan-practicas-prohibidas-en-una-base-argentina/"],
+["La AUH y la Tarjeta Alimentar aumentan en febrero",47629,"/2026/01/31/la-auh-y-la-tarjeta-alimentar-aumentan-en-febrero/"],
+["Argentinos trabajando en Brasil",44680,"/2026/02/23/argentinos-trabajando-en-brasil1/"],
+["Aumento para las jubilaciones mínimas",43608,"/2026/05/09/aumento-para-las-jubilaciones-minimas/"]];
+const fmt=n=>n.toLocaleString('es-AR');
+const row=(i,title,href,w,label)=>`<li><span class="no">${i+1}</span><a href="${href}" target="_blank" rel="noopener"><span class="t">${title}</span><span class="v"><i style="width:${w}%"></i><b>${label}</b></span></a></li>`;
+document.getElementById('top').innerHTML=top10.map((t,i)=>row(i,t[0],'https://www.misionesonline.net'+t[2],Math.max(8,t[1]/top10[0][1]*76),fmt(t[1]))).join('');
+
+const ig=[
+["¿Amor o interés? La pareja con 50 años de diferencia",6088814,"https://www.instagram.com/p/DU-yo6gkv7r/","Foto"],
+["Nina, la yegua que despidió a su dueño",5485270,"https://www.instagram.com/reel/DXt1joDDnJG/","Reel"],
+["Zafra yerbatera: camionetas contra el barro",4410991,"https://www.instagram.com/reel/DW2be2sDmqw/","Reel"],
+["¿Todo por una foto? Un bebé en el aire en las Cataratas",4066216,"https://www.instagram.com/p/DU5lvMsEue_/","Foto"],
+["Tres hombres y un portón bajo la lluvia en Posadas",2760521,"https://www.instagram.com/reel/DePNXjnDVgm/","Reel"]];
+document.getElementById('igtop').innerHTML=ig.map((t,i)=>row(i,t[0],t[2],Math.max(8,t[1]/ig[0][1]*62),`${(t[1]/1e6).toLocaleString('es-AR',{maximumFractionDigits:1})} M · ${t[3]}`)).join('');
+
+const fm=[["Carruseles",167061],["Fotos",102666],["Reels",73367]];
+document.getElementById('fmt').innerHTML=fm.map(f=>`<div><span><span>${f[0]}</span><span>${fmt(f[1])}</span></span><i style="width:${f[1]/fm[0][1]*100}%"></i></div>`).join('');
+
+/* achica las cifras gigantes que no entran en el ancho de la tarjeta */
+function fit(){
+  document.querySelectorAll('.big').forEach(el=>{
+    const avail=el.parentElement.clientWidth;let size=parseFloat(getComputedStyle(el).fontSize),guard=0;
+    while(el.scrollWidth>avail&&guard++<40){size*=.95;el.style.fontSize=size+'px'}
+  });
+}
+const inline=new Map();document.querySelectorAll('.big[style]').forEach(el=>inline.set(el,el.getAttribute('style')));
+function refit(){document.querySelectorAll('.big').forEach(el=>inline.has(el)?el.setAttribute('style',inline.get(el)):el.removeAttribute('style'));fit()}
+
+const deck=document.getElementById('deck'),cards=[...deck.children],bars=document.getElementById('bars');
+bars.innerHTML=cards.map(()=>'<i><b></b></i>').join('');
+const barEls=[...bars.children],prev=document.getElementById('prev'),next=document.getElementById('next'),count=document.getElementById('count');
+let cur=-1;const seen=new Set();
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function countUp(card){
+  if(seen.has(card)||reduce)return;seen.add(card);
+  card.querySelectorAll('[data-n]').forEach(el=>{
+    const target=+el.dataset.n,t0=performance.now(),dur=1100;
+    const step=t=>{const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=fmt(Math.round(target*e));if(p<1)requestAnimationFrame(step)};
+    requestAnimationFrame(step);
+  });
+}
+function show(i){
+  if(i===cur)return;cur=i;
+  cards.forEach((c,k)=>c.classList.toggle('on',k===i));
+  barEls.forEach((b,k)=>{b.classList.toggle('on',k<=i);b.classList.toggle('cur',k===i)});
+  prev.disabled=i===0;next.textContent=i===cards.length-1?'Fin':'Siguiente →';next.disabled=i===cards.length-1;
+  count.innerHTML=`<b>${i+1}</b> / ${cards.length}`;
+  document.body.style.setProperty('--tint',getComputedStyle(cards[i]).backgroundColor);
+  countUp(cards[i]);
+}
+const go=i=>{i=Math.max(0,Math.min(cards.length-1,i));deck.scrollTo({left:cards[i].offsetLeft,behavior:reduce?'auto':'smooth'})};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6)show(cards.indexOf(e.target))}),{root:deck,threshold:[.6]});
+cards.forEach(c=>io.observe(c));
+prev.addEventListener('click',()=>go(cur-1));
+next.addEventListener('click',()=>go(cur+1));
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
+deck.addEventListener('click',e=>{if(e.target.closest('a'))return;const r=deck.getBoundingClientRect();go(e.clientX-r.left<r.width*.3?cur-1:cur+1)});
+fit();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(refit);
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(refit,150)});
+show(0);
+}
+</script>
+
+</body></html>
