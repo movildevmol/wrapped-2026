@@ -77,25 +77,37 @@ body{margin:0;background:color-mix(in srgb,var(--tint) 16%,var(--bg));color:var(
 .pill{display:inline-flex;align-items:center;gap:6px;justify-self:start;font:700 14px/1 var(--text);padding:10px 14px;border-radius:999px;background:var(--sun);color:var(--night)!important;text-decoration:none!important}
 
 /* listas */
-.rank{margin:0;padding:0;list-style:none;display:grid;gap:8px;counter-reset:r}
+.rank{margin:0;padding:0;list-style:none;display:grid;gap:6px;counter-reset:r}
 .rank li{display:grid;grid-template-columns:28px 1fr;gap:8px;align-items:start}
 .rank .no{font:900 22px/1 var(--display);font-stretch:70%;color:var(--jungle);font-variant-numeric:tabular-nums}
 .rank li:first-child .no{color:var(--red)}
 .rank a{color:inherit;text-decoration:none;display:grid;gap:4px;border-radius:6px}
 .rank a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 .rank a:hover .t{text-decoration:underline;text-underline-offset:2px}
-.rank .t{font:600 13.5px/1.25 var(--text)}
+.rank .t{font:600 13px/1.22 var(--text)}
 .rank .v{display:flex;align-items:center;gap:7px}
 .rank .v i{height:7px;border-radius:4px;background:var(--jungle);opacity:.85}
 .rank li:first-child .v i{background:var(--red);opacity:1}
 .rank .v b{font:800 12.5px/1 var(--display);white-space:nowrap;font-variant-numeric:tabular-nums}
+.rank .by{font-style:normal;font-weight:400;opacity:.7}
+.duels{display:grid;gap:18px}.duels>div{display:grid;gap:6px}.duels .d{display:grid;grid-template-columns:64px 1fr 40px;gap:8px;align-items:center;font:800 16px/1 var(--display);font-variant-numeric:tabular-nums}.duels .d i{display:block;height:15px;border-radius:8px;background:var(--night)}.duels .d:first-child i{background:var(--red)}.duels .d span:last-child{text-align:right}
 .rank.ig{gap:13px}.rank.ig .t{font-size:14.5px}
 .fmt{display:grid;gap:14px}
 .fmt div{display:grid;gap:6px}
 .fmt span{display:flex;justify-content:space-between;font:800 18px/1 var(--display);font-variant-numeric:tabular-nums}
 .fmt i{display:block;height:16px;border-radius:8px;background:var(--night)}
 .fmt div:first-child i{background:var(--red)}
+.n .fmt i,.j .fmt i,.r .fmt i{background:var(--cream)}.n .fmt div:first-child i,.j .fmt div:first-child i{background:var(--sun)}.r .fmt div:first-child i{background:var(--night)}
 
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 14px}.stats.one{grid-template-columns:1fr;gap:20px}
+.stat{display:grid;gap:4px;align-content:start;padding-top:10px;border-top:2px solid color-mix(in srgb,currentColor 28%,transparent)}
+.stat b{font:900 clamp(30px,9vw,42px)/.9 var(--display);font-stretch:70%;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stats.one .stat b{font-size:clamp(46px,14vw,64px)}
+.stat span{font:500 13.5px/1.3 var(--text);opacity:.9;text-wrap:pretty}
+
+@media (max-height:800px){.rank{gap:3px}.rank .t{font-size:12px}.rank .v i{height:5px}.card:has(.rank){padding-block:22px 24px}}
+.emo{font-size:clamp(64px,20vw,96px);line-height:1;filter:drop-shadow(0 8px 14px rgba(0,0,0,.25))}
+.duel2{display:grid;gap:10px}.d2{display:grid;grid-template-columns:72px 1fr 52px;gap:10px;align-items:center;font:800 18px/1 var(--display);font-variant-numeric:tabular-nums}.d2 i{display:block;height:22px;border-radius:11px}.d2 b{font-size:26px;text-align:right}
 /* entrada de cada tarjeta */
 @keyframes rise{from{transform:translateY(16px);opacity:.25}to{transform:none;opacity:1}}
 .card.on .top>*,.card.on .bottom>*{animation:rise .65s cubic-bezier(.2,.7,.2,1) both}
@@ -136,38 +148,11 @@ body{margin:0;background:color-mix(in srgb,var(--tint) 16%,var(--bg));color:var(
     </section>
 
     <section class="card n">
-      <div class="top"><span class="kick">Este año, las páginas del sitio se abrieron</span></div>
+      <div class="top"><span class="kick">El sitio en 2026</span></div>
       <div class="bottom">
-        <div class="big" data-n="25973317">25.973.317</div>
-        <div class="unit">veces</div>
-        <p>Casi 26 millones de vistas entre el 1 de enero y el 3 de diciembre.</p>
-      </div>
-    </section>
-
-    <section class="card j">
-      <div class="top"><span class="kick">Las abrieron</span></div>
-      <div class="bottom">
-        <div class="big" data-n="7124173">7.124.173</div>
-        <div class="unit">lectores</div>
-        <p>Usuarios activos que pasaron por el sitio en el año.</p>
-      </div>
-    </section>
-
-    <section class="card s">
-      <div class="top"><span class="kick">Y se quedaron, en promedio,</span></div>
-      <div class="bottom">
-        <div class="big">2:54</div>
-        <div class="unit">minutos</div>
-        <p>de lectura e interacción por usuario.</p>
-      </div>
-    </section>
-
-    <section class="card r">
-      <div class="top"><span class="kick">Las notas publicadas en 2026 sumaron</span></div>
-      <div class="bottom">
-        <div class="big" data-n="17759870">17.759.870</div>
-        <div class="unit">vistas</div>
-        <p>El 68% de todo el tráfico del año. En total, 38.575 páginas de notas de 2026 tuvieron lectores.</p>
+        <h2>Casi 26 millones de páginas abiertas</h2>
+        <div class="stats"><div class="stat"><b data-n="25973317">25.973.317</b><span>vistas en el sitio</span></div><div class="stat"><b data-n="7124173">7.124.173</b><span>lectores</span></div><div class="stat"><b>2:54</b><span>minutos promedio por lector</span></div><div class="stat"><b data-n="17759870">17.759.870</b><span>vistas en notas de 2026, el 68% del total</span></div></div>
+        <p class="src">Del 1 de enero al 3 de diciembre. 38.575 páginas de notas de este año tuvieron lectores.</p>
       </div>
     </section>
 
@@ -185,7 +170,7 @@ body{margin:0;background:color-mix(in srgb,var(--tint) 16%,var(--bg));color:var(
         <span class="kick">La nota del año</span>
         <h2>La luna de sangre que tiñó de rojo el cielo argentino</h2>
         <div class="big" style="font-size:clamp(52px,16vw,80px)" data-n="185912">185.912</div>
-        <p>vistas y 161.329 lectores. Publicada el 16 de enero, ningún otro tema la alcanzó en todo el año.</p>
+        <p>vistas y 161.329 lectores. La firmó Rodrigo Petryla el 16 de enero y ningún otro tema la alcanzó en todo el año.</p>
       </div>
     </section>
 
@@ -194,105 +179,66 @@ body{margin:0;background:color-mix(in srgb,var(--tint) 16%,var(--bg));color:var(
         <span class="kick">El top 10 de notas</span>
         <ol id="top" class="rank"></ol>
       </div>
-      <p class="src">Títulos tomados de la dirección de cada nota. Tocá una para abrirla.</p>
+      <p class="src">Con la firma de cada nota. Tocá una para abrirla.</p>
     </section>
 
-    <section class="card j">
-      <div class="top"><span class="kick">El tema que se repitió</span></div>
+    <section class="card c">
+      <div class="top"><span class="kick">Las firmas del top 10</span></div>
       <div class="bottom">
-        <h2>Trabajar en Brasil</h2>
-        <div class="big" data-n="102871">102.871</div>
-        <p>vistas sumando las dos notas del 23 de febrero. Juntas, serían la segunda más leída del año.</p>
+        <h2>Tres firmas con doblete</h2>
+        <div class="stats"><div class="stat"><b data-n="102871">102.871</b><span>Lucia Gonzalvez, con su serie sobre trabajar en Brasil</span></div><div class="stat"><b data-n="136322">136.322</b><span>Gustavo Perez, con las represas del Chapecó y los jubilados</span></div><div class="stat"><b data-n="110907">110.907</b><span>Griselda Segovia, con Matías Morla y la AUH</span></div></div>
+        <p>Rodrigo Petryla firmó la número uno. También entraron David Luft (el colegio y la matrícula), Evelyn Graf (Alfreda) y Alexis Ramos (Antártida).</p>
       </div>
     </section>
 
     <section class="card s">
-      <div class="top"><span class="kick">La sección más visitada</span></div>
+      <div class="top"><span class="kick">Por dónde entran</span></div>
       <div class="bottom">
-        <h2>Policiales</h2>
-        <div class="big" data-n="280407">280.407</div>
-        <p>vistas solo en la portada de la sección, con casi 8 vistas por lector: quien entra, vuelve.</p>
-      </div>
-    </section>
-
-    <section class="card r">
-      <div class="top"><span class="kick">Y la portada, siempre</span></div>
-      <div class="bottom">
-        <div class="big" data-n="5262737">5.262.737</div>
-        <div class="unit">vistas a la home</div>
-        <p>Una de cada cinco páginas vistas del año. El lector de portada vuelve: 14 vistas y casi 17 minutos en promedio.</p>
-      </div>
-    </section>
-
-    <section class="card c">
-      <svg class="art" viewBox="0 0 360 640" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
-        <circle cx="125" cy="175" r="95" fill="#0f4d36"/>
-        <circle cx="235" cy="195" r="80" fill="#d8431f" style="mix-blend-mode:multiply"/>
-        <circle cx="300" cy="90" r="26" fill="#ffcf3a"/>
-      </svg>
-      <div class="top"></div>
-      <div class="bottom">
-        <span class="kick">Y en redes, la comunidad ya es de</span>
-        <div class="big" data-n="1614059">1.614.059</div>
-        <div class="unit">seguidores</div>
-        <p>910.647 en Facebook y 703.412 en Instagram. Con los 165 mil de TikTok, son casi 1,78 millones.</p>
+        <div class="stats one"><div class="stat"><b data-n="5262737">5.262.737</b><span>vistas a la portada: una de cada cinco del año. Su lector vuelve: 14 vistas y casi 17 minutos</span></div><div class="stat"><b data-n="280407">280.407</b><span>vistas a Policiales, la sección más visitada, con casi 8 vistas por lector</span></div></div>
       </div>
     </section>
 
     <section class="card j">
-      <div class="top"><span class="kick">Este año se sumaron</span></div>
+      <div class="top"><span class="kick">Quién nos lee</span></div>
       <div class="bottom">
-        <div class="big" data-n="386100">386.100</div>
-        <div class="unit">seguidores nuevos</div>
-        <p>214.800 en Instagram y 171.300 en Facebook. Más de mil por día.</p>
+        <h2>El más fiel es de Posadas</h2>
+        <div class="stats one"><div class="stat"><b>11:41</b><span>minutos promedio del lector posadeño; el de Buenos Aires se queda 1:52</span></div><div class="stat"><b>68%</b><span>nos lee desde el celular</span></div></div>
+    </section>
+
+    <section class="card n">
+      <div class="top"><span class="kick">Saludos a nuestros lectores de</span></div>
+      <div class="bottom">
+        <h2>Lanzhou, China</h2>
+        <div class="big" data-n="154473">154.473</div>
+        <div class="unit">"lectores"</div>
+        <p>Se quedaron 1 segundo cada uno. Otros 112 mil llegaron desde Dublín con el mismo segundo. Spoiler: son robots.</p>
+      </div>
+    </section>
+
+    <section class="card r">
+      <div class="top"><span class="kick">El 68% nos lee desde el celular, pero</span></div>
+      <div class="bottom">
+        <div class="big" data-n="399">399</div>
+        <div class="unit">personas nos leyeron en un smart TV</div>
+        <p>Y se quedaron 6 minutos, más que el promedio. Respeto total.</p>
+      </div>
+    </section>
+
+    <section class="card r">
+      <div class="top"><span class="kick">Y en redes</span></div>
+      <div class="bottom">
+        <h2>Casi 1,78 millones nos siguen</h2>
+        <div class="stats"><div class="stat"><b data-n="1614059">1.614.059</b><span>seguidores en Facebook e Instagram, más 165 mil en TikTok</span></div><div class="stat"><b data-n="386100">386.100</b><span>seguidores nuevos en el año, más de mil por día</span></div><div class="stat"><b>2.497,5 M</b><span>visualizaciones en Facebook e Instagram</span></div><div class="stat"><b>37,4 M</b><span>interacciones</span></div><div class="stat"><b>1,68 M</b><span>clics de las redes al sitio</span></div><div class="stat"><b>55%</b><span>son mujeres; la franja fuerte va de 25 a 44 años</span></div></div>
       </div>
     </section>
 
     <section class="card n">
-      <svg class="art" viewBox="0 0 360 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <g fill="none" stroke="#ffcf3a" stroke-width="2"><circle cx="300" cy="110" r="40" opacity=".5"/><circle cx="300" cy="110" r="80" opacity=".38"/><circle cx="300" cy="110" r="120" opacity=".26"/><circle cx="300" cy="110" r="160" opacity=".16"/><circle cx="300" cy="110" r="200" opacity=".08"/></g>
-        <circle cx="300" cy="110" r="10" fill="#ffcf3a"/>
-      </svg>
-      <div class="top"><span class="kick">Lo que publicamos en redes se vio</span></div>
+      <div class="top"><span class="kick">Instagram, en detalle</span></div>
       <div class="bottom">
-        <div class="big">2.497,5</div>
-        <div class="unit">millones de veces</div>
-        <p>1.276,6 millones de visualizaciones en Instagram y 1.220,9 millones en Facebook.</p>
-      </div>
-    </section>
-
-    <section class="card s">
-      <div class="top"><span class="kick">Y no fue solo mirar:</span></div>
-      <div class="bottom">
-        <div class="big">37,4</div>
-        <div class="unit">millones de interacciones</div>
-        <p>Me gusta, comentarios y compartidos: 28,5 millones en Instagram y 8,9 millones en Facebook.</p>
-      </div>
-    </section>
-
-    <section class="card r">
-      <div class="top"><span class="kick">De las redes al sitio</span></div>
-      <div class="bottom">
-        <div class="big">1,68</div>
-        <div class="unit">millones de clics</div>
-        <p>en los links que compartimos: 1,6 millones desde Facebook y 76.300 desde Instagram.</p>
-      </div>
-    </section>
-
-    <section class="card j">
-      <div class="top"><span class="kick">Quién nos sigue</span></div>
-      <div class="bottom">
-        <h2>Mujeres de 25 a 44, y Posadas a la cabeza</h2>
-        <p>Más de la mitad de la audiencia son mujeres (55,9% en Facebook, 54,3% en Instagram) y la franja más fuerte va de 25 a 44 años. Posadas aporta el 16,4% de los seguidores en Facebook y el 20,1% en Instagram.</p>
-      </div>
-    </section>
-
-    <section class="card r">
-      <div class="top"><span class="kick">Instagram, en detalle. Este año publicamos</span></div>
-      <div class="bottom">
-        <div class="big" data-n="12554">12.554</div>
-        <div class="unit">posteos</div>
-        <p>Unos 37 por día: 7.579 fotos, 4.122 reels y 853 carruseles. Y 44 de ellos pasaron el millón de visualizaciones.</p>
+        <h2>12.554 posteos, unos 37 por día</h2>
+        <div id="fmt" class="fmt"></div>
+        <div class="stats"><div class="stat"><b data-n="44">44</b><span>posteos pasaron el millón de visualizaciones</span></div><div class="stat"><b data-n="20780">20.780</b><span>comentarios en el sorteo de Abel Pintos, el récord</span></div></div>
+        <p class="src">Visualizaciones promedio por posteo según el formato: los carruseles rinden más.</p>
       </div>
     </section>
 
@@ -304,75 +250,90 @@ body{margin:0;background:color-mix(in srgb,var(--tint) 16%,var(--bg));color:var(
       <p class="src">Visualizaciones. Tocá uno para abrirlo.</p>
     </section>
 
-    <section class="card n">
-      <svg class="art" viewBox="0 0 360 640" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
-        <circle cx="180" cy="170" r="130" fill="#d8431f" opacity=".1"/>
-        <circle cx="180" cy="170" r="105" fill="#d8431f" opacity=".16"/>
-        <path d="M180 230c-40-28-70-52-70-84 0-22 17-38 37-38 14 0 26 8 33 20 7-12 19-20 33-20 20 0 37 16 37 38 0 32-30 56-70 84z" fill="#d8431f"/>
-      </svg>
-      <div class="top"></div>
-      <div class="bottom">
-        <span class="kick">El que más emocionó</span>
-        <h2>Nina, la yegua que despidió a su dueño</h2>
-        <div class="big" style="font-size:clamp(52px,16vw,80px)" data-n="576936">576.936</div>
-        <p>me gusta. También fue el más compartido (136.325 veces) y el más guardado (37.527) del año.</p>
-        <a class="pill" href="https://www.instagram.com/reel/DXt1joDDnJG/" target="_blank" rel="noopener">Ver el reel ↗</a>
-      </div>
-    </section>
-
     <section class="card j">
-      <svg class="art" viewBox="0 0 360 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-        <path d="M0 500 Q120 440 220 480 T360 460 V640 H0Z" fill="#a8321a"/>
-        <path d="M0 570 Q160 530 360 560 V640 H0Z" fill="#7d2412"/>
-        <g stroke="#6e1a0b" stroke-width="3" fill="none" opacity=".5"><path d="M30 600 Q140 560 330 590"/><path d="M20 620 Q150 585 345 612"/></g>
-      </svg>
-      <div class="top"><span class="kick">El más misionero</span></div>
-      <div class="bottom" style="margin-bottom:30%">
-        <h2>Tres camionetas y un camión de yerba en el barro</h2>
-        <p>El reel del inicio de la zafra sumó 4,4 millones de visualizaciones y 280.280 me gusta. Fue el que más seguidores nos trajo: 4.639.</p>
-        <a class="pill" href="https://www.instagram.com/reel/DW2be2sDmqw/" target="_blank" rel="noopener">Ver el reel ↗</a>
+      <div class="top"><span class="kick">Los que más movieron</span></div>
+      <div class="bottom">
+        <div class="stats one"><div class="stat"><b data-n="576936">576.936</b><span>me gusta para Nina, la yegua que despidió a su dueño. También el más compartido y el más guardado. <a href="https://www.instagram.com/reel/DXt1joDDnJG/" target="_blank" rel="noopener">Ver</a></span></div><div class="stat"><b data-n="4639">4.639</b><span>seguidores nuevos con las camionetas que sacaron un camión de yerba del barro en la zafra: el más misionero. <a href="https://www.instagram.com/reel/DW2be2sDmqw/" target="_blank" rel="noopener">Ver</a></span></div></div>
       </div>
     </section>
 
     <section class="card s">
-      <div class="top"><span class="kick">Dato para la próxima reunión</span></div>
+      <svg class="art" style="opacity:.18" viewBox="0 0 360 640" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+        <polyline fill="none" stroke="#141a17" stroke-width="3" stroke-linejoin="round" points="0,250 40,248 80,250 120,246 150,244 180,240 200,236 215,226 228,150 238,232 255,200 270,232 290,220 305,236 320,140 332,228 345,222 360,232"/>
+        <polyline fill="none" stroke="#d8431f" stroke-width="1.5" stroke-dasharray="4 5" points="0,262 360,262"/>
+        <circle cx="320" cy="140" r="5" fill="#141a17"/>
+      </svg>
+      <div class="top"><span class="kick">TikTok</span></div>
       <div class="bottom">
-        <h2>Los carruseles rinden más</h2>
-        <div id="fmt" class="fmt"></div>
-        <p>Visualizaciones promedio por posteo en Instagram.</p>
+        <h2>14,1 millones de reproducciones</h2>
+        <div class="stats"><div class="stat"><b>165 mil</b><span>seguidores</span></div><div class="stat"><b data-n="451600">451.600</b><span>me gusta</span></div><div class="stat"><b data-n="52300">52.300</b><span>compartidos</span></div><div class="stat"><b data-n="79700">79.700</b><span>visitas al perfil</span></div></div>
+        <p>Casi todo en la segunda mitad del año: desde agosto los picos pasaron el medio millón por día.</p>
       </div>
     </section>
 
     <section class="card r">
-      <div class="top"><span class="kick">Y el que más hizo hablar</span></div>
+      <div class="top"><span class="kick">Datos curiosos. En Instagram, este emoji:</span></div>
       <div class="bottom">
-        <div class="big" data-n="20780">20.780</div>
-        <div class="unit">comentarios</div>
-        <p>en el sorteo de entradas para Abel Pintos en Posadas. Los sorteos siguen siendo imbatibles.</p>
+        <div class="emo" aria-hidden="true">🚨</div>
+        <div class="big" data-n="1003">1.003</div>
+        <div class="unit">veces</div>
+        <p>Lo usamos casi tres veces por día. En la redacción todo es urgente.</p>
       </div>
     </section>
 
-    <section class="card n">
-      <svg class="art" viewBox="0 0 360 640" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
-        <polyline fill="none" stroke="#ffcf3a" stroke-width="3" stroke-linejoin="round" points="0,250 40,248 80,250 120,246 150,244 180,240 200,236 215,226 228,150 238,232 255,200 270,232 290,220 305,236 320,140 332,228 345,222 360,232"/>
-        <polyline fill="none" stroke="#d8431f" stroke-width="1.5" stroke-dasharray="4 5" points="0,262 360,262"/>
-        <circle cx="320" cy="140" r="5" fill="#ffcf3a"/>
-      </svg>
-      <div class="top"></div>
+    <section class="card c">
+      <div class="top"><span class="kick">Pero el emoji favorito del año fue este:</span></div>
       <div class="bottom">
-        <span class="kick">Y en TikTok, los videos se reprodujeron</span>
-        <div class="big">14,1</div>
-        <div class="unit">millones de veces</div>
-        <p>Casi todo en la segunda mitad del año: desde agosto los picos pasaron el medio millón de reproducciones por día.</p>
+        <div class="emo" aria-hidden="true">📍</div>
+        <div class="big" data-n="1373">1.373</div>
+        <div class="unit">veces</div>
+        <p>Antes que nada, decimos dónde pasó.</p>
+      </div>
+    </section>
+
+    <section class="card j">
+      <div class="top"><span class="kick">Solo en las descripciones de Instagram escribimos</span></div>
+      <div class="bottom">
+        <div class="big">1,57</div>
+        <div class="unit">millones de palabras</div>
+        <p>Como escribir 20 novelas. Sin contar las notas del sitio.</p>
       </div>
     </section>
 
     <section class="card s">
-      <div class="top"><span class="kick">La comunidad de TikTok</span></div>
+      <div class="top"><span class="kick">La frase que más repetimos</span></div>
       <div class="bottom">
-        <div class="big">165 mil</div>
-        <div class="unit">seguidores</div>
-        <p>Este año nos dejaron 451.600 me gusta, 52.300 compartidos y 11.700 comentarios, y el perfil se visitó 79.700 veces.</p>
+        <h2 style="font-size:clamp(34px,10vw,48px)">"Te leemos en los comentarios"</h2>
+        <div class="big" data-n="147">147</div>
+        <div class="unit">veces</div>
+        <p>Y nos leyeron: 755 mil comentarios en el año.</p>
+      </div>
+    </section>
+
+    <section class="card s">
+      <div class="top"><span class="kick">Duelo del año en Instagram</span></div>
+      <div class="bottom">
+        <h2 style="font-size:clamp(40px,12vw,58px)">Mate <span style="opacity:.55">vs.</span> Messi</h2>
+        <div class="duel2"><div class="d2"><span>Mate</span><i style="width:100%;background:var(--red)"></i><b>170</b></div><div class="d2"><span>Messi</span><i style="width:88%;background:var(--night)"></i><b>150</b></div></div>
+        <p>Posteos que mencionan a cada uno. Ganó el mate, por poco.</p>
+      </div>
+    </section>
+
+    <section class="card j">
+      <div class="top"><span class="kick">Segundo duelo</span></div>
+      <div class="bottom">
+        <h2 style="font-size:clamp(40px,12vw,58px)">Lluvia <span style="opacity:.55">vs.</span> Calor</h2>
+        <div class="duel2"><div class="d2"><span>Lluvia</span><i style="width:100%;background:var(--red)"></i><b>465</b></div><div class="d2"><span>Calor</span><i style="width:24%;background:var(--night)"></i><b>113</b></div></div>
+        <p>Sumá 309 posteos de tormentas. En Misiones se habla del cielo.</p>
+      </div>
+    </section>
+
+    <section class="card c">
+      <div class="top"><span class="kick">Tercer duelo</span></div>
+      <div class="bottom">
+        <h2 style="font-size:clamp(40px,12vw,58px)">Perros <span style="opacity:.55">vs.</span> Gatos</h2>
+        <div class="duel2"><div class="d2"><span>Perros</span><i style="width:100%;background:var(--red)"></i><b>95</b></div><div class="d2"><span>Gatos</span><i style="width:25%;background:var(--night)"></i><b>24</b></div></div>
+        <p>Goleada perruna. Menciones especiales: 13 carpinchos y 10 yacarés.</p>
       </div>
     </section>
 
@@ -387,14 +348,14 @@ body{margin:0;background:color-mix(in srgb,var(--tint) 16%,var(--bg));color:var(
         <span class="yr">Nuestro Wrapped 2026</span>
         <h2 style="font-size:clamp(40px,12vw,56px);font-stretch:75%">Gracias, redacción.</h2>
         <p>Cada una de estas cifras empezó con alguien escribiendo una nota.</p>
-        <p class="src">Fuentes: Google Analytics (propiedad MOL GA4) y Meta Business Suite, del 1 de enero al 3 de diciembre de 2026. Seguidores totales al 3 de diciembre. Detalle de Instagram: exportación de publicaciones de la cuenta misionesonline (sin historias). TikTok: métricas clave de la cuenta, del 1 de enero al 2 de diciembre.</p>
+        <p class="src">Fuentes: Google Analytics (propiedad MOL GA4) y Meta Business Suite, del 1 de enero al 3 de diciembre de 2026. Seguidores totales al 3 de diciembre. Detalle de Instagram: exportación de publicaciones de la cuenta misionesonline (sin historias). TikTok: métricas clave de la cuenta, del 1 de enero al 2 de diciembre. Los duelos y datos de Instagram cuentan posteos que mencionan cada palabra; las firmas salen de cada nota en el sitio.</p>
       </div>
     </section>
 
   </div>
   <div class="nav">
     <button id="prev" aria-label="Anterior">←</button>
-    <span id="count"><b>1</b> / 25</span>
+    <span id="count"><b>1</b> / 22</span>
     <button id="next" aria-label="Siguiente">Siguiente →</button>
   </div>
 </main>
@@ -402,19 +363,19 @@ body{margin:0;background:color-mix(in srgb,var(--tint) 16%,var(--bg));color:var(
 <script>
 {
 const top10=[
-["La luna de sangre cubrirá el cielo argentino",185912,"/2026/01/16/ochenta-y-dos-minutos-tenida-de-rojo-la-luna-de-sangre-cubrira-el-cielo-argentino-en-un-espectaculo-unico/"],
-["Represas en el río Chapecó y el Salto Saudades",92714,"/2026/01/01/l-represas-hidroelectricas-en-el-rio-chapeco-y-en-el-salto-saudades/"],
-["Matrícula y alumnos con mala conducta",80282,"/2026/02/21/matricula-alumno-mala-conducta/"],
-["Alfreda, la joven misionera que se hizo viral",67322,"/2026/08/12/alfreda-joven-misionera-que-se-hizo-viral-en-redes-con-su-marido-casi-50-anos-mayor/"],
-["Matías Morla",63278,"/2026/08/10/matias-morla/"],
-["Vida laboral en Brasil",58191,"/2026/02/23/vida-laboral-en-brasil/"],
-["Alerta ambiental en una base argentina en la Antártida",48977,"/2026/01/25/alerta-ambiental-en-la-antartida-investigan-practicas-prohibidas-en-una-base-argentina/"],
-["La AUH y la Tarjeta Alimentar aumentan en febrero",47629,"/2026/01/31/la-auh-y-la-tarjeta-alimentar-aumentan-en-febrero/"],
-["Argentinos trabajando en Brasil",44680,"/2026/02/23/argentinos-trabajando-en-brasil1/"],
-["Aumento para las jubilaciones mínimas",43608,"/2026/05/09/aumento-para-las-jubilaciones-minimas/"]];
+["La luna de sangre cubrirá el cielo argentino",185912,"/2026/01/16/ochenta-y-dos-minutos-tenida-de-rojo-la-luna-de-sangre-cubrira-el-cielo-argentino-en-un-espectaculo-unico/","Rodrigo Petryla"],
+["Represas en el río Chapecó y el Salto Saudades",92714,"/2026/01/01/l-represas-hidroelectricas-en-el-rio-chapeco-y-en-el-salto-saudades/","Gustavo Perez"],
+["Matrícula y alumnos con mala conducta",80282,"/2026/02/21/matricula-alumno-mala-conducta/","David Luft"],
+["Alfreda, la joven misionera que se hizo viral",67322,"/2026/08/12/alfreda-joven-misionera-que-se-hizo-viral-en-redes-con-su-marido-casi-50-anos-mayor/","Evelyn Graf"],
+["Matías Morla",63278,"/2026/08/10/matias-morla/","Griselda Segovia"],
+["Vida laboral en Brasil",58191,"/2026/02/23/vida-laboral-en-brasil/","Lucia Gonzalvez"],
+["Alerta ambiental en una base argentina en la Antártida",48977,"/2026/01/25/alerta-ambiental-en-la-antartida-investigan-practicas-prohibidas-en-una-base-argentina/","Alexis Ramos"],
+["La AUH y la Tarjeta Alimentar aumentan en febrero",47629,"/2026/01/31/la-auh-y-la-tarjeta-alimentar-aumentan-en-febrero/","Griselda Segovia"],
+["Argentinos trabajando en Brasil",44680,"/2026/02/23/argentinos-trabajando-en-brasil1/","Lucia Gonzalvez"],
+["Aumento para las jubilaciones mínimas",43608,"/2026/05/09/aumento-para-las-jubilaciones-minimas/","Gustavo Perez"]];
 const fmt=n=>n.toLocaleString('es-AR');
 const row=(i,title,href,w,label)=>`<li><span class="no">${i+1}</span><a href="${href}" target="_blank" rel="noopener"><span class="t">${title}</span><span class="v"><i style="width:${w}%"></i><b>${label}</b></span></a></li>`;
-document.getElementById('top').innerHTML=top10.map((t,i)=>row(i,t[0],'https://www.misionesonline.net'+t[2],Math.max(8,t[1]/top10[0][1]*76),fmt(t[1]))).join('');
+document.getElementById('top').innerHTML=top10.map((t,i)=>row(i,`${t[0]} <em class="by">· ${t[3]}</em>`,'https://www.misionesonline.net'+t[2],Math.max(8,t[1]/top10[0][1]*76),fmt(t[1]))).join('');
 
 const ig=[
 ["¿Amor o interés? La pareja con 50 años de diferencia",6088814,"https://www.instagram.com/p/DU-yo6gkv7r/","Foto"],
@@ -429,13 +390,13 @@ document.getElementById('fmt').innerHTML=fm.map(f=>`<div><span><span>${f[0]}</sp
 
 /* achica las cifras gigantes que no entran en el ancho de la tarjeta */
 function fit(){
-  document.querySelectorAll('.big').forEach(el=>{
+  document.querySelectorAll('.big,.stat b').forEach(el=>{
     const avail=el.parentElement.clientWidth;let size=parseFloat(getComputedStyle(el).fontSize),guard=0;
     while(el.scrollWidth>avail&&guard++<40){size*=.95;el.style.fontSize=size+'px'}
   });
 }
-const inline=new Map();document.querySelectorAll('.big[style]').forEach(el=>inline.set(el,el.getAttribute('style')));
-function refit(){document.querySelectorAll('.big').forEach(el=>inline.has(el)?el.setAttribute('style',inline.get(el)):el.removeAttribute('style'));fit()}
+const inline=new Map();document.querySelectorAll('.big[style],.stat b[style]').forEach(el=>inline.set(el,el.getAttribute('style')));
+function refit(){document.querySelectorAll('.big,.stat b').forEach(el=>inline.has(el)?el.setAttribute('style',inline.get(el)):el.removeAttribute('style'));fit()}
 
 const deck=document.getElementById('deck'),cards=[...deck.children],bars=document.getElementById('bars');
 bars.innerHTML=cards.map(()=>'<i><b></b></i>').join('');
